@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html, body {
+    @apply bg-[#04070f] text-slate-200 font-sans;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-[#080e1c]; }
+  ::-webkit-scrollbar-thumb { @apply bg-[#1c2e45] rounded; }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(13, 22, 40, 0.7);
+    border: 1px solid rgba(28, 46, 69, 0.8);
+    backdrop-filter: blur(12px);
+  }
+
+  .card {
+    @apply rounded-2xl;
+    background: linear-gradient(135deg, #0d1628 0%, #111e35 100%);
+    border: 1px solid #1c2e45;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200;
+  }
+  .card-hover:hover {
+    border-color: #253347;
+    box-shadow: 0 0 0 1px #253347;
+  }
+
+  .chip {
+    @apply text-xs font-medium px-2.5 py-1 rounded-lg;
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+  }
+
+  /* ApexCharts toolbar dark override */
+  .apexcharts-toolbar {
+    top: 0 !important;
+  }
+  .apexcharts-menu {
+    background: #0d1628 !important;
+    border-color: #1c2e45 !important;
+  }
+  .apexcharts-menu-item:hover {
+    background: #111e35 !important;
+  }
+  .apexcharts-tooltip {
+    border-color: #1c2e45 !important;
+  }
+}
+
+/* Stagger animation delays */
+.stagger-1 { animation-delay: 60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+.stagger-5 { animation-delay: 300ms; }
+.stagger-6 { animation-delay: 360ms; }
