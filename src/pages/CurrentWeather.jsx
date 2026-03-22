@@ -122,7 +122,7 @@ export default function CurrentWeather({ location }) {
 
       {!loading && !error && weather && (
         <>
-          <section className=''>
+          <section className=' border-slate-300 bg-slate-200 p-5 border-2'>
             <SectionHeading 
               icon={Thermometer} title="Temperature" accent="#38bdf8"
               action={
@@ -142,7 +142,7 @@ export default function CurrentWeather({ location }) {
             </div>
           </section>
 
-          <section>
+          <section className='border-slate-300 bg-slate-200 p-5 border-2'>
             <SectionHeading icon={Gauge} title="Atmospheric Conditions" accent="#fbbf24" />
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <StatCard icon={Droplets} label="Precipitation"   value={r1(daily?.precipitation_sum?.[0])}            unit=" mm" accent="#60a5fa" delay={0} />
@@ -150,7 +150,7 @@ export default function CurrentWeather({ location }) {
               <StatCard icon={Sun}      label="UV Index"        value={r1(daily?.uv_index_max?.[0])}                  unit="" accent="#fbbf24" delay={120} />
             </div>
           </section>
-          <section>
+          <section className='border-slate-300 bg-slate-200 p-5 border-2'>
             <SectionHeading icon={Sunrise} title="Sun Cycle" accent="#fb923c" />
             <div className="grid grid-cols-2 gap-3">
               <StatCard icon={Sunrise} label="Sunrise (IST)" value={toIST(daily?.sunrise?.[0])} unit="" accent="#fbbf24" delay={0} />
@@ -158,7 +158,7 @@ export default function CurrentWeather({ location }) {
             </div>
           </section>
 
-          <section>
+          <section className='border-slate-300 bg-slate-200 p-5 border-2'>
             <SectionHeading icon={Wind} title="Wind & Air" accent="#f472b6" />
             <div className="grid grid-cols-2 gap-3">
               <StatCard icon={Wind}     label="Max Wind Speed"      value={r1(daily?.wind_speed_10m_max?.[0])}          unit=" km/h" accent="#f472b6" delay={0} />
@@ -166,7 +166,7 @@ export default function CurrentWeather({ location }) {
             </div>
           </section>
 
-          <section>
+          <section className='border-slate-300 bg-slate-200 p-5 border-2'>
             <SectionHeading icon={Activity} title="Air Quality Metrics" accent="#34d399" />
             <div className="mb-4">
               <AQIBadge value={aqiDay?.european_aqi} />
@@ -183,11 +183,11 @@ export default function CurrentWeather({ location }) {
           </section>
 
           {times.length > 0 && (
-            <section className="space-y-4">
+            <section className="space-y-4 bg-slate-300 p-5">
               <SectionHeading icon={Activity} title="Hourly Forecast Charts" accent="#38bdf8"
                 action={<span className="chip">Zoom one → zoom all</span>} />
 
-              <AreaChart
+              <AreaChart 
                 title={`Temperature (${tU})`}
                 series={[{ name: `Temp ${tU}`, data: s('temperature_2m', hourly, v => temp(v)) }]}
                 categories={times} yUnit={tU} colors={['#38bdf8']} group="hourly"
