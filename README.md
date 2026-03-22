@@ -1,4 +1,4 @@
-# 🌬 Atmos — Weather Dashboard
+# Weather Dashboard
 
 A responsive, production-grade React weather dashboard built with Open-Meteo API, ApexCharts, Tailwind CSS, and Lucide icons.
 
