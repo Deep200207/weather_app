@@ -150,12 +150,12 @@ export const r1 = (v) => v == null ? null : Math.round(v * 10) / 10
 
 export function aqiBand(v) {
   if (v == null) return { label: 'N/A', color: '#475569', bg: 'rgba(71,85,105,0.15)' }
-  if (v <= 50)  return { label: 'Good',           color: '#34d399', bg: 'rgba(52,211,153,0.12)' }
-  if (v <= 100) return { label: 'Moderate',        color: '#fbbf24', bg: 'rgba(251,191,36,0.12)' }
-  if (v <= 150) return { label: 'Sensitive',        color: '#fb923c', bg: 'rgba(251,146,60,0.12)' }
-  if (v <= 200) return { label: 'Unhealthy',        color: '#f87171', bg: 'rgba(248,113,113,0.12)' }
-  if (v <= 300) return { label: 'Very Unhealthy',   color: '#c084fc', bg: 'rgba(192,132,252,0.12)' }
-  return          { label: 'Hazardous',             color: '#fb7185', bg: 'rgba(251,113,133,0.12)' }
+  if (v <= 50)  return { label: 'Good'   ,color:'black'         }
+  if (v <= 100) return { label: 'Moderate'  ,color:'black'    }
+  if (v <= 150) return { label: 'Sensitive'  ,color:'black'    }
+  if (v <= 200) return { label: 'Unhealthy'   ,color:'black'  }
+  if (v <= 300) return { label: 'Very Unhealthy' ,color:'black'  }
+  return          { label: 'Hazardous'     ,color:'black'     }
 }
 
 export function aggregateAQIDaily(aqiHourly) {
